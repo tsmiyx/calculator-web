@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<script>
+var val="";
+
+function numclick(n){
+    document.getElementById("t1").value += n;
+}
+function operationclick(o){
+    val += document.getElementById("t1").value + o;
+    document.getElementById("t1").value ="";
+}
+function equalclick(){
+    val += document.getElementById("t1").value;
+    document.getElementById("t1").value = eval(val);
+    val="";
+}
+function reset123(){
+    val="";
+    document.getElementById("t1").value ="";
+}
+</script>
+
+<style>
+body{
+    text-align: center;
+    padding: 40px;
+    background-color: black;
+}
+
+/* INTRO */
+#intro{
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgb(178,151,222), rgb(120,80,200));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: wheat;
+    font-size: 50px;
+    z-index: 10;
+    animation: introOut 4s ease forwards;
+    gap: 20px;
+    
+}
+.intro-img{
+    width: 70px;
+    height: auto;
+    margin-right: 15px;   /* pushes text to the right */
+    border-radius: 20%;
+}
+
+@keyframes introOut{
+    to{
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+}
+
+/* CALCULATOR */
+#calculator{
+    opacity: 0;
+    transform: translateY(80px);
+    animation: calcIn 3s ease forwards;
+}
+
+@keyframes calcIn{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 300%;
+    color: burlywood;
+}
+
+
+
+button{
+    background-color: rgb(215, 155, 212);
+    font-size: 200%;
+    border-radius: 20px;
+}
+
+.t1{
+    display: grid;
+    grid-template-columns: repeat(4,80px);
+    gap: 20px;
+    justify-content: center;
+    padding: 25px;
+}
+
+input{
+    border-radius: 30%;
+    background-color: rgb(246, 221, 253);
+    padding: 15px;
+    font-size: 27px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  #intro{
+    flex-direction: column;   /* image on top, text below */
+    gap: 10px;
+  }
+
+  .intro-img{
+    width: 50px;              /* smaller image */
+    margin-right: 0;
+  }
+
+  #intro h1{
+    font-size: 36px;          /* smaller text */
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <img src="cals.jpg" class="intro-img">
+    <h1>CALCULATOR</h1>
+    </div>
+
+<div id="calculator">
+    <img src="cals.jpg" class="intro-img">
+    <h1>CALCULATOR</h1>
+    <input type="text" id="t1">
+
+    <div class="t1">
+        <button onclick="numclick('1')">1</button>
+        <button onclick="numclick('2')">2</button>
+        <button onclick="numclick('3')">3</button>
+        <button onclick="operationclick('+')">+</button>
+
+        <button onclick="numclick('4')">4</button>
+        <button onclick="numclick('5')">5</button>
+        <button onclick="numclick('6')">6</button>
+        <button onclick="operationclick('-')">-</button>
+
+        <button onclick="numclick('7')">7</button>
+        <button onclick="numclick('8')">8</button>
+        <button onclick="numclick('9')">9</button>
+        <button onclick="operationclick('*')">*</button>
+
+        <button onclick="reset123()">C</button>
+        <button onclick="numclick('0')">0</button>
+        <button onclick="equalclick()">=</button>
+        <button onclick="operationclick('/')">/</button>
+    </div>
+</div>
+
+</body>
+</html>
