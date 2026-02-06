@@ -1,0 +1,143 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#dfe6f3;
+}
+
+.container{
+    position:relative;
+    width:850px;
+    height:500px;
+    background:#fff;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* FORMS */
+
+.form-box{
+    position:absolute;
+    width:50%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.6s ease-in-out;
+}
+
+.login{
+    left:0;
+}
+
+.register{
+    left:0;
+    opacity:0;
+}
+
+/* ACTIVE ANIMATION */
+
+.container.active .login{
+    transform:translateX(-100%);
+    opacity:0;
+}
+
+.container.active .register{
+    transform:translateX(100%);
+    opacity:1;
+}
+
+/* FORM */
+
+form{
+    width:80%;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.input-box{
+    margin:12px 0;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.forgot{
+    font-size:14px;
+    display:block;
+    margin:10px 0;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#6c8df5;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* BLUE PANEL */
+
+.toggle-box{
+    position:absolute;
+    right:0;
+    width:50%;
+    height:100%;
+    background:#6c8df5;
+    border-radius:150px 0 0 100px;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    transition:.6s ease-in-out;
+}
+
+.toggle-panel{
+    position:absolute;
+    width:100%;
+    padding:40px;
+}
+
+.left{
+    left:0;
+}
+
+.right{
+    right:-100%;
+}
+
+/* PANEL MOVE */
+
+.container.active .toggle-box{
+    transform:translateX(-100%);
+    border-radius:0 150px 100px 0;
+}
+
+.container.active .left{
+    left:-100%;
+}
+
+.container.active .right{
+    right:0;
+}
+

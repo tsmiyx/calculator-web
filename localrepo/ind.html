@@ -26,13 +26,26 @@ function reset123(){
 </script>
 
 <style>
+
 body{
     text-align: center;
     padding: 40px;
-    background-color: black;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: linear-gradient(-45deg, #141e30, #243b55, #1c1c1c, #2c5364);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
 }
 
-/* INTRO */
+/* Moving background */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+
+/* INTRO SCREEN */
 #intro{
     position: fixed;
     inset: 0;
@@ -40,17 +53,15 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
-    color: wheat;
+    color: white;
     font-size: 50px;
     z-index: 10;
     animation: introOut 4s ease forwards;
     gap: 20px;
-    
 }
+
 .intro-img{
     width: 70px;
-    height: auto;
-    margin-right: 15px;   /* pushes text to the right */
     border-radius: 20%;
 }
 
@@ -58,14 +69,24 @@ body{
     to{
         opacity: 0;
         transform: translateY(-80px);
+        visibility: hidden;
     }
 }
 
-/* CALCULATOR */
+
+/* CALCULATOR CARD */
 #calculator{
     opacity: 0;
     transform: translateY(80px);
     animation: calcIn 3s ease forwards;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 35px;
+    width: 350px;
+    margin: auto;
+    box-shadow: 0 0 50px rgba(255,255,255,0.12);
 }
 
 @keyframes calcIn{
@@ -76,55 +97,106 @@ body{
 }
 
 h1{
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 300%;
-    color: burlywood;
+    font-size: 38px;
+    color: #ffd369;
+    margin-bottom: 15px;
 }
 
 
-
-button{
-    background-color: rgb(215, 155, 212);
-    font-size: 200%;
-    border-radius: 20px;
+/* DISPLAY */
+input{
+    border-radius: 15px;
+    background-color: rgba(255,255,255,0.9);
+    padding: 20px;
+    font-size: 30px;
+    width: 280px;
+    border: none;
+    margin-bottom: 25px;
+    text-align: right;
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.3);
 }
 
+
+/* GRID */
 .t1{
     display: grid;
-    grid-template-columns: repeat(4,80px);
-    gap: 20px;
+    grid-template-columns: repeat(4,70px);
+    gap: 15px;
     justify-content: center;
-    padding: 25px;
 }
 
-input{
-    border-radius: 30%;
-    background-color: rgb(246, 221, 253);
+
+/* BUTTON STYLE */
+button{
+    background: linear-gradient(145deg,#ff9ff3,#c56cf0);
+    font-size: 22px;
+    border-radius: 15px;
+    border: none;
     padding: 15px;
-    font-size: 27px;
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
 }
+
+/* Hover Glow */
+button:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(197,108,240,0.8);
+}
+
+/* Click effect */
+button:active{
+    transform: scale(0.9);
+}
+
+
+/* Operator buttons special color */
+button:nth-child(4n){
+    background: linear-gradient(145deg,#feca57,#ff9f43);
+}
+
+
+/* Clear button special */
+button:nth-child(13){
+    background: linear-gradient(145deg,#ff6b6b,#ff4757);
+}
+
 
 /* Mobile responsive */
 @media (max-width: 600px) {
+
+  #calculator{
+      width: 90%;
+      padding: 25px;
+  }
+
+  input{
+      width: 90%;
+  }
+
+  .t1{
+      grid-template-columns: repeat(4,1fr);
+  }
+
   #intro{
-    flex-direction: column;   /* image on top, text below */
+    flex-direction: column;
     gap: 10px;
   }
 
   .intro-img{
-    width: 50px;              /* smaller image */
-    margin-right: 0;
+    width: 50px;
   }
 
   #intro h1{
-    font-size: 36px;          /* smaller text */
+    font-size: 36px;
   }
 }
 
-
 </style>
-</head>
 
+</head>
+`
 <body>
 
 <div id="intro">
